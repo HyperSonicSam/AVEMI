@@ -1,20 +1,43 @@
-# AVEMI
+# AVEMI | A voice assistant for a simulated car
 
-**Affective Vehicle Emotion-Aware Multimodal Intelligence**
+**What happens when a voice assistant misreads your mood?** I built AVEMI to explore how a car assistant could adjust its replies to the way you sound while still following your instructions.
 
-AVEMI is an experimental voice assistant for a simulated car. I developed it for my MSc in Artificial Intelligence and Machine Learning at the University of Birmingham.
+In the simulator, you can speak or type to check fuel levels, change the cabin temperature, play music or ask about a journey. Speech recognition, conversation and voice playback run on the same computer.
 
-Can an assistant adapt its replies to how a driver sounds while keeping the car’s controls predictable?
+![AVEMI dashboard with simulated car controls and the voice assistant](assets/avemi-dashboard.png)
 
-AVEMI listens to speech, estimates the speaker’s emotion and responds aloud. A language model handles conversation, while fixed rules handle simulated vehicle commands. Everything runs locally in one Streamlit app.
+*The dashboard shows the state of the simulated car alongside the conversation. This is a University of Birmingham MSc research prototype.*
 
-![AVEMI dashboard showing the vehicle state, central HUD, journey information and conversational interface](assets/avemi-dashboard.png)
+## What a driver can try
 
-*AVEMI prototype dashboard in Baseline mode, showing the simulated vehicle state, central HUD, journey information, and text/voice interaction controls.*
+| Example request | What happens |
+| --- | --- |
+| “Play some music.” | In emotion-aware mode, the assistant can use the tone of your voice to help choose a music category. |
+| “Set the temperature to 22 degrees.” | The simulator applies a fixed rule to the temperature setting. A change in tone cannot override the requested setting. |
+| “How much fuel is left?” | The assistant reads the fuel level from the simulated car. |
 
-> **Project status:** Research prototype / proof of concept. AVEMI is not a production vehicle-control system and has not been validated for safety-critical use.
+These examples illustrate the design. The prototype has no connection to a real car.
 
----
+## What I learned
+
+I compared two versions of the same assistant. One used the words alone for conversation. The other also received an estimate of the speaker’s emotion. This changed some replies and music choices. Whether drivers prefer those changes remains an open question.
+
+| Test | Result | What it tells us |
+| --- | --- | --- |
+| Recognising supported vehicle requests | **19 of 19** | The assistant identified the intended action in each of these test cases. |
+| Handling unsupported operations | **2 of 2** | The assistant declined both requests it could not perform. |
+| Estimating emotion from speech | **52.17% accuracy** | On 738 recordings from people excluded from training, the model identified the labelled emotion just over half the time. |
+
+The difference between those results shaped the design. An uncertain estimate can inform a conversational reply. Explicit commands follow separate rules. The interaction tests covered 31 predefined cases in total, with no road testing or formal user study.
+
+## How it works
+
+1. **Listen.** Speech recognition turns a recording into words. A separate model estimates the tone of the voice.
+2. **Choose a response.** A local language model handles conversation. For supported vehicle requests, the simulator checks its own settings and applies the relevant rule.
+3. **Respond.** The dashboard displays the result and the assistant can read it aloud.
+
+<details>
+<summary><strong>Technical notes, model evaluation and architecture</strong></summary>
 
 ## Highlights
 
@@ -121,6 +144,8 @@ The prototype maintains state for representative in-vehicle functions including:
 Explicit supported operations are routed through deterministic application logic. Open-ended conversation is handled separately by the local language model.
 
 ---
+
+</details>
 
 ## Technology Stack
 
