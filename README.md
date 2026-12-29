@@ -2,11 +2,11 @@
 
 **Affective Vehicle Emotion-Aware Multimodal Intelligence**
 
-AVEMI is an experimental emotion-aware in-vehicle conversational assistant developed as an MSc Artificial Intelligence and Machine Learning project at the University of Birmingham.
+AVEMI is an experimental voice assistant for a simulated car. I developed it for my MSc in Artificial Intelligence and Machine Learning at the University of Birmingham.
 
-It explores a simple question: **can estimated emotional context make an in-vehicle assistant more context-aware without sacrificing predictable vehicle functionality?**
+Can an assistant adapt its replies to how a driver sounds while keeping the car’s controls predictable?
 
-The prototype combines local speech recognition, speech emotion recognition, local LLM-based conversation, text-to-speech and deterministic simulated vehicle controls in a single Streamlit application.
+AVEMI listens to speech, estimates the speaker’s emotion and responds aloud. A language model handles conversation, while fixed rules handle simulated vehicle commands. Everything runs locally in one Streamlit app.
 
 ![AVEMI dashboard showing the vehicle state, central HUD, journey information and conversational interface](assets/avemi-dashboard.png)
 
